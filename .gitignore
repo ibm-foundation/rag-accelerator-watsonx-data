@@ -1,0 +1,79 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.tgz
+*.zip
+
+# Virtual environments & package managers
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.cert
+*.crt
+*.key
+.pypirc
+
+# IDEs and OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Test, linting and coverage
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Local model & bundle caches
+models/
+bundles/
+
+# Assistant & tooling caches
+.bob/
