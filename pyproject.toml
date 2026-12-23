@@ -1,0 +1,70 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=61", "wheel"]
+
+[project]
+name = "rag-accelerator-for-watsonx-data"
+version = "1.0.0"
+description = "Spark jobs for the RAG accelerator: distributed document ingestion (S3, Docling, embeddings, vector store) and corpus taxonomy generation"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "IBM" },
+]
+keywords = [
+    "watsonx",
+    "watsonx.data",
+    "rag",
+    "milvus",
+    "elasticsearch",
+    "spark",
+    "docling",
+    "embeddings",
+    "taxonomy",
+]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "boto3>=1.28.0",
+    "elasticsearch>=8.19.0,<9",
+    "fastembed>=0.10.0",
+    "hdbscan>=0.8.40",
+    "langchain-core>=1.9.6",
+    "langchain-text-splitters>=1.2.0",
+    "pydantic>=2.0.0",
+    "pymilvus>=3.0.5",
+    "requests>=2.32.0",
+    "scikit-learn>=1.6,<1.8",
+    "tiktoken>=0.14.0",
+    "umap-learn>=0.5.9.post2",
+]
+
+[project.urls]
+Homepage = "https://github.com/ibm-foundation/rag-accelerator-watsonx-data"
+Repository = "https://github.com/ibm-foundation/rag-accelerator-watsonx-data"
+Issues = "https://github.com/ibm-foundation/rag-accelerator-watsonx-data/issues"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "ruff>=0.14.7",
+    "ty>=0.0.1a31",
+]
+test = [
+    "pyspark>=3.5,<4",
+    "pytest>=9.0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff.lint]
+per-file-ignores = { "__init__.py" = ["F401"] }
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "-v --strict-markers --tb=short -rA --disable-warnings"
+markers = [
+    "functional: marks tests that need external services (deselect with '-m \"not functional\"')",
+]
+testpaths = ["tests"]
